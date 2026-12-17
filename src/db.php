@@ -29,6 +29,39 @@ final class Database
             PDO::ATTR_EMULATE_PREPARES => false,
         ]);
 
+        self::ensureInitialized(self::$instance);
+
         return self::$instance;
+    }
+
+    private static function ensureInitialized(PDO $pdo): void
+    {
+        $stmt = $pdo->query("SHOW TABLES LIKE 'airports'");
+        $exists = $stmt !== false && $stmt->fetchColumn() !== false;
+        if ($exists) {
+            return;
+        }
+
+        $root = dirname(__DIR__);
+        foreach ([$root . '/database/schema.sql', $root . '/database/seed.sql'] as $sqlFile) {
+            if (!is_file($sqlFile)) {
+                continue;
+            }
+            $raw = file_get_contents($sqlFile);
+            if ($raw === false) {
+                continue;
+            }
+            $lines = preg_split('/\R/', $raw) ?: [];
+            $cleanLines = array_filter($lines, static function (string $line): bool {
+                return !str_starts_with(ltrim($line), '--');
+            });
+            $cleanSql = implode("\n", $cleanLines);
+            foreach (explode(';', $cleanSql) as $statement) {
+                $trimmed = trim($statement);
+                if ($trimmed !== '') {
+                    $pdo->exec($trimmed);
+                }
+            }
+        }
     }
 }

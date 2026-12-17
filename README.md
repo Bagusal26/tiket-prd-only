@@ -1,6 +1,6 @@
 # tiket-prd-only — Aplikasi Pemesanan Tiket Pesawat (PHP + MySQL)
 
-- **URL Website (Deploy Publik)**: `TODO: Isi URL deploy publik setelah aplikasi di-deploy ke hosting PHP+MySQL atau Docker.`
+- **URL Website (Deploy Publik)**: https://tiket-prd-only-production.up.railway.app (akses publik tanpa login, diuji HTTP 200 OK & alur penuh pada 17 Desember 2026)
 - **Status**: Prototipe fungsional berbasis PRD untuk tugas kuliah Rekayasa Interaksi (seluruh data maskapai, tarif, dan pembayaran bersifat **ilustrasi**, bukan layanan resmi).
 
 ---

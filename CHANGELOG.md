@@ -2,10 +2,12 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.0.0/).
 
-## [Unreleased]
-### TODO
-- Pengujian alur penuh di browser pada lingkungan PHP + MySQL aktif setelah hosting/server lokal tersedia.
-- Publikasi repositori GitHub `tiket-prd-only` dan pengisian URL website live di bagian atas `README.md`.
+## [0.4.0] - 2026-12-17
+### Ditambahkan & Diperbaiki
+- Dukungan lingkungan Railway pada `Dockerfile` (listener Apache dinamis `${PORT:-80}`), `config/config.example.php` (dukungan variabel bawaan `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD`), serta inisialisasi skema & seed otomatis saat tabel `airports` belum ada di `src/db.php`.
+- Deploy publik PHP 8.2 + MySQL aktif tanpa login di `https://tiket-prd-only-production.up.railway.app` dan dicantumkan di bagian atas `README.md`.
+- Pengujian alur penuh di browser headless (Edge Chromium 360x700 via Playwright, HTTP 200 OK, 0 console error): alur Beranda -> Pencarian (+13 kosong + saran +14) -> Hasil (urut Termurah/Paling pagi) -> Detail -> Penumpang (validasi error & simpan) -> Layanan Tambahan -> Rincian Biaya -> Pembayaran (timer 24:xx, simulasi gagal & Coba lagi) -> Konfirmasi (`TRV-DEMO-*`) -> Pesanan Saya terverifikasi berjalan end-to-end.
+- Pengukuran metrik: Lighthouse Mobile (Performance 100, Accessibility 94, Best Practices 100) dan W3C Nu HTML Validator (0 error di Beranda & Hasil, 3 error elemen `div` di dalam `label` pada Pencarian).
 
 ## [0.3.0] - 2026-12-16
 ### Ditambahkan
